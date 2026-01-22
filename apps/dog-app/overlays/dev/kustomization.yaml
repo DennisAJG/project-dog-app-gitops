@@ -1,0 +1,19 @@
+namespace: dog-app
+resources:
+  - ../../base
+patches:
+  - target:
+      kind: Ingress
+      name: dog-app
+    patch: |-
+      - op: replace
+        path: /spec/rules/0/host
+        value: dev-dog.dennisdevops.com
+  - target:
+      kind: Deployment
+      name: dog-app
+    path: patch-probes.yaml
+images:
+  - name: us-central1-docker.pkg.dev/dog-app-devops/dog-app-dev/dog-app
+    newName: us-central1-docker.pkg.dev/dog-app-devops/dog-app-dev/dog-app
+    newTag: "dev-aacf2522"
